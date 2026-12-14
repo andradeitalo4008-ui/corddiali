@@ -32,7 +32,7 @@ export default function Obrigado() {
 
             <div className="flex flex-col sm:flex-row gap-4 mt-10">
               <a
-                href="https://wa.me/5549991360745"
+                href="https://wa.me/5547997712020"
                 data-no-conversion
                 target="_blank"
                 rel="noopener noreferrer"

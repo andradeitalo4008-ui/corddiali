@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-const WHATSAPP_NUMBER = "5549991360745";
+const WHATSAPP_NUMBER = "5547997712020";
 const WHATSAPP_TEXT =
   "Olá! Vim pelo site da Corddiali e gostaria de conversar sobre um projeto.";
 const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(

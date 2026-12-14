@@ -43,7 +43,7 @@ export default function Contato() {
           <div className="grid md:grid-cols-3 gap-8 mt-14">
             {/* WhatsApp */}
             <a
-              href="https://wa.me/5549991360745"
+              href="https://wa.me/5547997712020"
               target="_blank"
               rel="noopener noreferrer"
               className="border border-white/20 p-8 bg-black/10 backdrop-blur-sm hover:bg-black/20 transition"

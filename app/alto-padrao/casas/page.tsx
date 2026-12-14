@@ -49,7 +49,7 @@ export default function Casas() {
             </p>
             <div className="hidden lg:block">
               <a
-                href="https://wa.me/5549991360745"
+                href="https://wa.me/5547997712020"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn mt-5"
@@ -61,7 +61,7 @@ export default function Casas() {
           <ContactForm />
           <div className="lg:hidden">
             <a
-              href="https://wa.me/5549991360745"
+              href="https://wa.me/5547997712020"
               target="_blank"
               rel="noopener noreferrer"
               className="btn justify-center"

@@ -105,7 +105,7 @@ export default function ContactForm() {
               autoComplete="tel-national"
               required
               value={phone}
-              placeholder="(49) 99136-0745"
+              placeholder="(47) 99999-9999"
               onChange={(e) => {
                 const n = nationalDigits(e.target.value);
                 setPhone(
