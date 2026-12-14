@@ -7,7 +7,7 @@ export const metadata = {
     "Como a Corddiali coleta, usa e protege os dados pessoais de quem entra em contato pelo site, pelo WhatsApp ou por formulários de anúncios.",
 };
 
-const WHATSAPP_URL = "https://wa.me/5549991360745";
+const WHATSAPP_URL = "https://wa.me/5547997712020";
 
 const sections: { title: string; body: React.ReactNode }[] = [
   {
@@ -152,7 +152,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
             rel="noopener noreferrer"
             className="underline underline-offset-4"
           >
-            WhatsApp (49) 99136-0745
+            WhatsApp (47) 99771-2020
           </a>
           . Responderemos no prazo previsto em lei.
         </p>

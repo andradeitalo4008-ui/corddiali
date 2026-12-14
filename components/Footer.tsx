@@ -25,7 +25,7 @@ export default function Footer() {
           <Link href="/contato">Contato</Link>
           <Link href="/politica-de-privacidade">Privacidade</Link>
           <a href="https://www.instagram.com/corddiali/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
-          <a href="https://wa.me/5549991360745" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">WhatsApp</a>
+          <a href="https://wa.me/5547997712020" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">WhatsApp</a>
         </div>
 
         <div className="text-[10px] text-white/40">© {new Date().getFullYear()} Corddiali</div>

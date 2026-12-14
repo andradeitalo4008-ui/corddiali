@@ -58,7 +58,7 @@ export default function Home() {
         <div className="mt-10 flex flex-wrap items-center gap-5 md:gap-8">
           <a
             className="inline-flex items-center gap-4 border border-[#c7a46a] px-6 py-4 text-[11px] uppercase tracking-[0.14em] text-white transition hover:bg-[#c7a46a]/10"
-            href={`https://wa.me/5549991360745?text=${encodeURIComponent("Olá! Vim pelo site da Corddiali e gostaria de conversar sobre um projeto.")}`}
+            href={`https://wa.me/5547997712020?text=${encodeURIComponent("Olá! Vim pelo site da Corddiali e gostaria de conversar sobre um projeto.")}`}
             target="_blank"
             rel="noopener noreferrer"
           >

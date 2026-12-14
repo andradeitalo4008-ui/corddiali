@@ -142,5 +142,5 @@ export function whatsappUrl(data: LeadInput) {
   ]
     .filter(Boolean)
     .join("\n");
-  return `https://wa.me/5549991360745?text=${encodeURIComponent(text)}`;
+  return `https://wa.me/5547997712020?text=${encodeURIComponent(text)}`;
 }
