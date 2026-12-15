@@ -50,7 +50,7 @@ export default function WhatsAppFloat() {
       // Mostra a origem (Google, Meta, direto) dentro da própria conversa.
       let origem: Record<string, string> = {};
       try {
-        origem = attribution();
+        origem = attribution() ?? {};
         const anchor = link as HTMLAnchorElement;
         anchor.href = withRef(anchor.href, refTag(origem));
       } catch { /* Never block navigation. */ }
