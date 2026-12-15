@@ -1,8 +1,12 @@
 import { createHash } from "node:crypto";
 const attempts = new Map<string, { count: number; reset: number }>();
 const windowMs = 15 * 60 * 1000;
-export async function rateLimit(ip: string): Promise<boolean> {
-  const key = createHash("sha256").update(ip).digest("hex");
+export async function rateLimit(
+  ip: string,
+  scope = "lead",
+  max = 5,
+): Promise<boolean> {
+  const key = createHash("sha256").update(`${scope}:${ip}`).digest("hex");
   const url = process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
   if (url && token) {
@@ -18,7 +22,7 @@ export async function rateLimit(ip: string): Promise<boolean> {
         "EVAL",
         "local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],900) end; return n",
         1,
-        `lead:${key}:${bucket}`,
+        `${scope}:${key}:${bucket}`,
       ]),
       signal: AbortSignal.timeout(3000),
     });
@@ -26,7 +30,7 @@ export async function rateLimit(ip: string): Promise<boolean> {
     const body = await response.json();
     if (body.error || typeof body.result !== "number")
       throw new Error("Rate limit storage invalid response");
-    return body.result <= 5;
+    return body.result <= max;
   }
   // Local development only: never silently disable distributed protection in Vercel.
   if (process.env.VERCEL)
@@ -38,5 +42,5 @@ export async function rateLimit(ip: string): Promise<boolean> {
   const entry = attempts.get(key) || { count: 0, reset: now + windowMs };
   entry.count++;
   attempts.set(key, entry);
-  return entry.count <= 5;
+  return entry.count <= max;
 }

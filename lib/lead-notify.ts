@@ -112,3 +112,37 @@ export async function deliver(id: string) {
   ]);
   return entry;
 }
+
+// Aviso de clique no WhatsApp (sem dados pessoais): só a origem e a página.
+export async function notifyClick(info: {
+  tag: string;
+  page: string;
+  origem: Record<string, string>;
+}) {
+  const lines = [
+    "Clique no WhatsApp — Corddiali",
+    info.tag,
+    "Página: " + info.page,
+    "Origem: " +
+      (Object.entries(info.origem)
+        .map(([k, v]) => k + "=" + v)
+        .join(" | ") || "direta"),
+  ];
+  const text = lines.join("\n").slice(0, 4000);
+  const jobs: Promise<unknown>[] = [telegram(text)];
+  const { RESEND_API_KEY, LEAD_FROM_EMAIL, LEAD_TO_EMAIL } = process.env;
+  if (RESEND_API_KEY && LEAD_FROM_EMAIL && LEAD_TO_EMAIL)
+    jobs.push(
+      send(
+        "https://api.resend.com/emails",
+        {
+          from: LEAD_FROM_EMAIL,
+          to: [LEAD_TO_EMAIL],
+          subject: `Clique no WhatsApp — ${info.tag}`,
+          text,
+        },
+        { Authorization: "Bearer " + RESEND_API_KEY },
+      ),
+    );
+  await Promise.allSettled(jobs);
+}

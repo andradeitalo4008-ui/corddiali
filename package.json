@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx tests/lead.test.ts"
+    "test": "node --import tsx --test tests/lead.test.ts tests/whatsapp.test.ts"
   },
   "dependencies": {
     "framer-motion": "^11.3.19",

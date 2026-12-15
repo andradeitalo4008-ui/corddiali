@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import { attribution } from "@/lib/tracking";
+import { refTag, withRef } from "@/lib/whatsapp";
 
 const WHATSAPP_NUMBER = "5547997712020";
 const WHATSAPP_TEXT =
@@ -21,6 +23,19 @@ function trackWhatsAppClick() {
   }
 }
 
+// Avisa o servidor (uma vez por visita) que houve clique no WhatsApp.
+function reportClick(origem: Record<string, string>) {
+  try {
+    if (sessionStorage.getItem("corddiali:wa-click")) return;
+    sessionStorage.setItem("corddiali:wa-click", "1");
+  } catch { /* Storage denied: report anyway. */ }
+  try {
+    const body = JSON.stringify({ origem, page: location.pathname });
+    if (!navigator.sendBeacon?.("/api/whatsapp-click", new Blob([body], { type: "application/json" })))
+      void fetch("/api/whatsapp-click", { method: "POST", body, keepalive: true });
+  } catch { /* Analytics must not block navigation. */ }
+}
+
 export default function WhatsAppFloat() {
   // Conta como conversão qualquer clique em link de WhatsApp do site.
   // Links com data-no-conversion (ex.: página /obrigado) são ignorados
@@ -32,6 +47,14 @@ export default function WhatsAppFloat() {
         'a[href*="wa.me"], a[href*="api.whatsapp.com"]'
       );
       if (!link || link.hasAttribute("data-no-conversion")) return;
+      // Mostra a origem (Google, Meta, direto) dentro da própria conversa.
+      let origem: Record<string, string> = {};
+      try {
+        origem = attribution() ?? {};
+        const anchor = link as HTMLAnchorElement;
+        anchor.href = withRef(anchor.href, refTag(origem));
+      } catch { /* Never block navigation. */ }
+      reportClick(origem);
       trackWhatsAppClick();
       try { window.fbq?.("track", "Contact"); } catch { /* Analytics must not block navigation. */ }
     }
