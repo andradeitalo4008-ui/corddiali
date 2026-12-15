@@ -1,7 +1,14 @@
 "use client";
 import { FormEvent, useRef, useState } from "react";
 import Link from "next/link";
-import { nationalDigits, validateLead, whatsappUrl } from "@/lib/lead";
+import {
+  locais,
+  nationalDigits,
+  prazos,
+  terrenos,
+  validateLead,
+  whatsappUrl,
+} from "@/lib/lead";
 import { attribution, submissionKey, trackSavedLead } from "@/lib/tracking";
 export default function ContactForm() {
   const [busy, setBusy] = useState(false);
@@ -116,6 +123,39 @@ export default function ContactForm() {
                 );
               }}
             />
+          </div>
+          <div>
+            <label htmlFor="terreno">Já tem terreno? (opcional)</label>
+            <select id="terreno" name="terreno" defaultValue="">
+              <option value="">Selecione</option>
+              {terrenos.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="local">Onde fica o terreno? (opcional)</label>
+            <select id="local" name="local" defaultValue="">
+              <option value="">Selecione</option>
+              {locais.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="sm:col-span-2">
+            <label htmlFor="inicio">Quando pretende começar? (opcional)</label>
+            <select id="inicio" name="inicio" defaultValue="">
+              <option value="">Selecione</option>
+              {prazos.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
           </div>
           <div aria-hidden="true" className="absolute -left-[10000px]">
             <label htmlFor="website">Website</label>
