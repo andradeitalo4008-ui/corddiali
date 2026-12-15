@@ -76,6 +76,7 @@ export default function ContactForm() {
           <a
             className="btn btn-primary"
             href={result.url}
+            data-no-conversion
             target="_blank"
             rel="noopener noreferrer"
           >
