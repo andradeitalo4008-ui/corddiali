@@ -1,3 +1,4 @@
+import HeroTour from "@/components/HeroTour";
 import ScrollTour from "@/components/ScrollTour";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -16,13 +17,7 @@ export default function Home() {
 >
       <Header />
 
-    <section className="relative min-h-screen flex items-end overflow-hidden">
-  <img
-    src="/images/home/08-bethania-lages-inicial.webp"
-    alt="Projeto residencial Corddiali"
-    className="absolute inset-0 h-full w-full object-cover"
-  />
-
+    <HeroTour>
   <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,7,7,0.88)_0%,rgba(7,7,7,0.72)_34%,rgba(7,7,7,0.28)_62%,rgba(7,7,7,0.08)_100%)]" />
 
   <div className="container-x relative z-10 pb-16 pt-40 md:pb-20 md:pt-44">
@@ -78,14 +73,7 @@ export default function Home() {
       </Reveal>
     </div>
   </div>
-      <div
-  className="pointer-events-none absolute bottom-0 left-0 right-0 h-44 z-[5]"
-  style={{
-    background:
-      "linear-gradient(to bottom, transparent 0%, rgba(16,24,32,0.35) 45%, #101820 100%)",
-  }}
-/>
-</section>
+    </HeroTour>
 
       <ScrollTour />
 
