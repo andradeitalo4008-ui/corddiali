@@ -1,3 +1,4 @@
+import ScrollTour from "@/components/ScrollTour";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
@@ -85,6 +86,8 @@ export default function Home() {
   }}
 />
 </section>
+
+      <ScrollTour />
 
      <section className="section">
   <div className="container-x grid md:grid-cols-2 gap-12 md:gap-16 items-start">
