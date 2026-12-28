@@ -1,4 +1,5 @@
 import Header from "@/components/Header";
+import CinematicFacade from "@/components/CinematicFacade";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import CountUp from "@/components/CountUp";
@@ -15,12 +16,7 @@ export default function Home() {
 >
       <Header />
 
-    <section className="relative min-h-screen flex items-end overflow-hidden">
-  <img
-    src="/images/home/08-bethania-lages-inicial.webp"
-    alt="Projeto residencial Corddiali"
-    className="absolute inset-0 h-full w-full object-cover"
-  />
+    <CinematicFacade>
 
   <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,7,7,0.88)_0%,rgba(7,7,7,0.72)_34%,rgba(7,7,7,0.28)_62%,rgba(7,7,7,0.08)_100%)]" />
 
@@ -84,7 +80,7 @@ export default function Home() {
       "linear-gradient(to bottom, transparent 0%, rgba(16,24,32,0.35) 45%, #101820 100%)",
   }}
 />
-</section>
+</CinematicFacade>
 
      <section className="section">
   <div className="container-x grid md:grid-cols-2 gap-12 md:gap-16 items-start">
