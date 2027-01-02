@@ -142,8 +142,8 @@ gallery: [
   ],
 },
   {
-    slug: "retrofit-rosele-e-moises",
-    title: "Retrofit de Fachada — Rosele e Moisés",
+    slug: "residencia-rosele-e-moises",
+    title: "Residência Rosele e Moisés",
     category: "Reforma & Retrofit",
     image: "/images/projetos/retrofit-fachada/retrofit-fachada-01.jpg",
     gallery: [
