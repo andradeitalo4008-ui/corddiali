@@ -170,7 +170,7 @@ export default function Home() {
       </section>
 
      <section
-  className="section relative overflow-hidden bg-cover bg-center bg-no-repeat"
+  className="section relative overflow-hidden bg-cover bg-center bg-no-repeat [mask-image:linear-gradient(to_bottom,black_calc(100%-90px),transparent)] [-webkit-mask-image:linear-gradient(to_bottom,black_calc(100%-90px),transparent)]"
   style={{ backgroundImage: "url('/images/fundo-turnkey.jpeg')" }}
 >
         <div className="container-x">
@@ -348,7 +348,7 @@ export default function Home() {
   </div>
 </section>
   <section
-  className="section relative overflow-hidden bg-cover bg-center bg-no-repeat"
+  className="section relative overflow-hidden bg-cover bg-center bg-no-repeat [mask-image:linear-gradient(to_bottom,black_calc(100%-90px),transparent)] [-webkit-mask-image:linear-gradient(to_bottom,black_calc(100%-90px),transparent)]"
   style={{ backgroundImage: "url('/images/fundo-processo-corddiali.jpeg')" }}
 >
   <div className="absolute inset-0 bg-black/10" />
