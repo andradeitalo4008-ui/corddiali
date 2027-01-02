@@ -2,7 +2,7 @@ export type Project = {
   slug: string;
   title: string;
   category: string;
-  location: string;
+  location?: string;
   area?: string;
   image: string;
   gallery?: string[];
@@ -162,4 +162,43 @@ gallery: [
     "Detalhamento e precisão",
   ],
 },
+  {
+    slug: "retrofit-fachada",
+    title: "Retrofit de Fachada",
+    category: "Reforma & Retrofit",
+    image: "/images/projetos/retrofit-fachada/retrofit-fachada-01.jpg",
+    gallery: [
+      "/images/projetos/retrofit-fachada/retrofit-fachada-02.jpg",
+      "/images/projetos/retrofit-fachada/retrofit-fachada-03.jpg",
+    ],
+    description:
+      "Projeto de reforma com retrofit de fachada, combinando brise em madeira imbuia, pedra natural moledo, detalhes metálicos pretos e vegetação tropical. Projeto arquitetônico do Studio Caupê.",
+    highlights: [
+      "Brise em madeira imbuia",
+      "Pedra natural moledo",
+      "Detalhes metálicos pretos",
+      "Vegetação tropical",
+    ],
+  },
+  {
+    slug: "residencia-contemporanea",
+    title: "Residência Contemporânea",
+    category: "Residencial de Alto Padrão",
+    image: "/images/projetos/residencia-contemporanea/residencia-contemporanea-01.jpg",
+    gallery: [
+      "/images/projetos/residencia-contemporanea/residencia-contemporanea-02.jpg",
+      "/images/projetos/residencia-contemporanea/residencia-contemporanea-03.jpg",
+      "/images/projetos/residencia-contemporanea/residencia-contemporanea-04.jpg",
+      "/images/projetos/residencia-contemporanea/residencia-contemporanea-05.jpg",
+      "/images/projetos/residencia-contemporanea/residencia-contemporanea-06.jpg",
+    ],
+    description:
+      "Residência contemporânea de dois pavimentos com grandes panos de vidro, revestimento em pedra, sacada e área externa com espelho d'água. Projeto de Matheus Xavier Arquitetura e Interiores.",
+    highlights: [
+      "Grandes panos de vidro",
+      "Revestimento em pedra",
+      "Sacada com guarda-corpo de vidro",
+      "Área externa integrada",
+    ],
+  },
 ];
