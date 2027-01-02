@@ -196,14 +196,16 @@ export default function Home() {
         </div>
       </section>
 
-    <section className="relative min-h-[82vh] grid place-items-center overflow-hidden">
-  <img loading="lazy" decoding="async"
-    src="/fundo-golfe.jpeg"
-    className="absolute inset-0 h-full w-full object-cover"
-    alt="Campo de golfe em cenário paradisíaco"
-  />
-
-  <div className="absolute inset-0 bg-black/35" />
+    <section className="relative min-h-[100vh] grid place-items-center overflow-hidden">
+  {/* a foto se dissolve no fundo, em cima e embaixo, sem corte seco entre as seções */}
+  <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_28%,black_72%,transparent)] [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_28%,black_72%,transparent)]">
+    <img loading="lazy" decoding="async"
+      src="/fundo-golfe.jpeg"
+      className="absolute inset-0 h-full w-full object-cover"
+      alt="Campo de golfe em cenário paradisíaco"
+    />
+    <div className="absolute inset-0 bg-black/35" />
+  </div>
 
   <div className="container-x relative z-10 text-center">
     <h2 className="display text-4xl md:text-7xl max-w-4xl mx-auto">
