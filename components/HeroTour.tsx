@@ -9,7 +9,7 @@ const stops = [
   { name: "Área de jantar", x: 710, y: 610, z: 2.2 },
   { name: "Living", x: 1160, y: 590, z: 2.1 },
   { name: "Pavimento superior", x: 735, y: 450, z: 2.2 },
-  { name: "A casa completa", x: 900, y: 540, z: 1 },
+  { name: "Casa Bethânia", x: 900, y: 540, z: 1 },
 ];
 
 export default function HeroTour({ children }: { children: ReactNode }) {
@@ -63,7 +63,7 @@ export default function HeroTour({ children }: { children: ReactNode }) {
         <img
           ref={img}
           src={IMG.src}
-          alt="Projeto residencial Corddiali — imagem ilustrativa"
+          alt="Casa Bethânia, obra Corddiali"
           className={still ? "absolute inset-0 h-full w-full object-cover" : "absolute left-0 top-0 max-w-none origin-top-left will-change-transform"}
           style={still ? undefined : { width: IMG.w, height: IMG.h }}
         />
@@ -72,7 +72,7 @@ export default function HeroTour({ children }: { children: ReactNode }) {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent pb-24 pt-24">
             <div className="container-x">
               <div className="font-serif text-4xl text-[#c7a46a]">{stops[active].name}</div>
-              <div className="mt-2 text-xs uppercase tracking-[.14em] text-white/70">Casa Bethânia · imagem ilustrativa</div>
+              {active < stops.length - 1 && <div className="mt-2 text-xs uppercase tracking-[.14em] text-white/70">Casa Bethânia</div>}
             </div>
           </div>
         )}
