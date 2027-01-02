@@ -3,9 +3,9 @@ import { useEffect, useRef, useState } from "react";
 
 const P = "/images/projetos";
 const scenes = [
-  { room: "Chegada", work: "Casa Roma, Vivapark · imagem ilustrativa do projeto", src: `${P}/casa-roma/casa-roma-03.webp`, tall: false },
-  { room: "Área externa", work: "Casa Roma, Vivapark · imagem ilustrativa do projeto", src: `${P}/casa-roma/casa-roma-01.webp`, tall: false },
-  { room: "Piscina", work: "Casa Roma, Vivapark · imagem ilustrativa do projeto", src: `${P}/casa-roma/casa-roma-04.webp`, tall: false },
+  { room: "Chegada", work: "Casa Roma, Vivapark", src: `${P}/casa-roma/casa-roma-03.webp`, tall: false },
+  { room: "Área externa", work: "Casa Roma, Vivapark", src: `${P}/casa-roma/casa-roma-01.webp`, tall: false },
+  { room: "Piscina", work: "Casa Roma, Vivapark", src: `${P}/casa-roma/casa-roma-04.webp`, tall: false },
   { room: "Fachada", work: "Ana e Alexandro · All Wert", src: `${P}/residencia-contemporanea/residencia-contemporanea-01.jpg`, tall: false },
   { room: "Piscina", work: "Ana e Alexandro · All Wert", src: `${P}/residencia-contemporanea/residencia-contemporanea-04.jpg`, tall: false },
   { room: "Sacada", work: "Ana e Alexandro · All Wert", src: `${P}/residencia-contemporanea/residencia-contemporanea-06.jpg`, tall: false },
