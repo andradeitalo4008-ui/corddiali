@@ -142,9 +142,10 @@ gallery: [
   ],
 },
   {
-    slug: "residencia-rosele-e-moises",
-    title: "Residência Rosele e Moisés",
+    slug: "casa-rm-porto-belo",
+    title: "Casa RM — Porto Belo",
     category: "Reforma & Retrofit",
+    location: "Porto Belo / SC",
     image: "/images/projetos/retrofit-fachada/retrofit-fachada-01.jpg",
     gallery: [
       "/images/projetos/retrofit-fachada/retrofit-fachada-02.jpg",
@@ -160,9 +161,10 @@ gallery: [
     ],
   },
   {
-    slug: "residencia-ana-e-alexandro",
-    title: "Residência Ana e Alexandro",
+    slug: "ana-e-alexandro-all-wert",
+    title: "Ana e Alexandro — All Wert",
     category: "Residencial de Alto Padrão",
+    location: "Porto Belo / SC",
     image: "/images/projetos/residencia-contemporanea/residencia-contemporanea-01.jpg",
     gallery: [
       "/images/projetos/residencia-contemporanea/residencia-contemporanea-02.jpg",
