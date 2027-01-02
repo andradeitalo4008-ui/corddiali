@@ -6,6 +6,9 @@ const scenes = [
   { room: "Chegada", work: "Casa Roma, Vivapark · imagem ilustrativa do projeto", src: `${P}/casa-roma/casa-roma-03.webp`, tall: false },
   { room: "Área externa", work: "Casa Roma, Vivapark · imagem ilustrativa do projeto", src: `${P}/casa-roma/casa-roma-01.webp`, tall: false },
   { room: "Piscina", work: "Casa Roma, Vivapark · imagem ilustrativa do projeto", src: `${P}/casa-roma/casa-roma-04.webp`, tall: false },
+  { room: "Fachada", work: "Ana e Alexandro · All Wert", src: `${P}/residencia-contemporanea/residencia-contemporanea-01.jpg`, tall: false },
+  { room: "Piscina", work: "Ana e Alexandro · All Wert", src: `${P}/residencia-contemporanea/residencia-contemporanea-04.jpg`, tall: false },
+  { room: "Sacada", work: "Ana e Alexandro · All Wert", src: `${P}/residencia-contemporanea/residencia-contemporanea-06.jpg`, tall: false },
   { room: "Jantar", work: "CasaCor Floripa", src: `${P}/casacor-floripa/CASA COR - JANTAR.jpeg`, tall: true },
   { room: "Bar", work: "CasaCor Floripa", src: `${P}/casacor-floripa/CASA COR- BAR.jpeg`, tall: false },
   { room: "Leitura", work: "CasaCor Floripa", src: `${P}/casacor-floripa/CASA COR- LEITURA.jpeg`, tall: true },
@@ -54,7 +57,7 @@ export default function ScrollTour() {
         <div className="container-x">
           {title}
           {scenes.map((s) => (
-            <figure key={s.room} className="mt-10">
+            <figure key={s.src} className="mt-10">
               <img loading="lazy" src={s.src} alt={`${s.room} — ${s.work}`} />
               <figcaption className="muted mt-2 text-sm">{s.room} · {s.work}</figcaption>
             </figure>
@@ -67,14 +70,14 @@ export default function ScrollTour() {
   const active = Math.min(scenes.length - 1, Math.floor(pos));
 
   return (
-    <section ref={ref} style={{ height: `${scenes.length * 110}vh` }} className="relative bg-[#080808]">
+    <section ref={ref} style={{ height: `${scenes.length * 80}vh` }} className="relative bg-[#080808]">
       <div className="sticky top-0 h-screen overflow-hidden" style={{ height: "100svh" }}>
         {scenes.map((s, i) => {
           const local = Math.min(1.25, Math.max(0, pos - i));
           const opacity = i === 0 ? 1 : Math.min(1, Math.max(0, (pos - i + 0.25) / 0.25));
           const zoom = `scale(${1 + local * 0.18})`;
           return (
-            <div key={s.room} className="absolute inset-0 overflow-hidden bg-[#080808]" style={{ opacity }}>
+            <div key={s.src} className="absolute inset-0 overflow-hidden bg-[#080808]" style={{ opacity }}>
               {s.tall && <img src={s.src} alt="" aria-hidden className="absolute inset-0 hidden h-full w-full object-cover blur-2xl opacity-40 md:block" />}
               <img
                 src={s.src}
@@ -96,7 +99,7 @@ export default function ScrollTour() {
           <div className="mt-2 text-xs uppercase tracking-[.14em] text-white/70">{scenes[active].work}</div>
           <div className="mt-5 flex gap-2">
             {scenes.map((s, i) => (
-              <span key={s.room} className={`h-px flex-1 ${i <= active ? "bg-[#c7a46a]" : "bg-white/25"}`} />
+              <span key={s.src} className={`h-px flex-1 ${i <= active ? "bg-[#c7a46a]" : "bg-white/25"}`} />
             ))}
           </div>
         </div>
