@@ -20,10 +20,10 @@ export default function Home() {
     <HeroTour>
   <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,7,7,0.88)_0%,rgba(7,7,7,0.72)_34%,rgba(7,7,7,0.28)_62%,rgba(7,7,7,0.08)_100%)]" />
 
-  <div className="container-x relative z-10 pb-16 pt-40 md:pb-20 md:pt-44">
+  <div className="container-x relative z-10 pb-16 pt-40 md:pb-[min(5rem,6vh)] md:pt-36">
     <div className="max-w-[760px]">
       <Reveal>
-        <div className="mb-16">
+        <div className="mb-16 md:mb-[min(4rem,3.5vh)]">
           <div className="text-[11px] md:text-xs uppercase tracking-[0.34em] text-[#c7a46a]">
             Construtora no sistema
           </div>
@@ -35,7 +35,7 @@ export default function Home() {
           <div className="mt-6 h-px w-24 bg-[#c7a46a]/80" />
         </div>
 
-        <h1 className="max-w-[720px] text-[46px] leading-[0.98] md:text-[72px] lg:text-[82px] font-light tracking-[-0.035em] text-white">
+        <h1 className="max-w-[720px] text-[46px] leading-[0.98] md:text-[min(72px,8.4vh)] lg:text-[min(82px,9vh)] font-light tracking-[-0.035em] text-white">
           Projetos extraordinários
           <br />
           exigem{" "}
@@ -46,12 +46,12 @@ export default function Home() {
           à altura.
         </h1>
 
-        <p className="mt-8 max-w-xl text-base md:text-lg leading-8 text-white/72">
+        <p className="mt-8 md:mt-[min(2rem,3vh)] max-w-xl text-base md:text-lg leading-8 text-white/72">
           Construções personalizadas de alto padrão com engenharia,
           gestão integral e preço fechado.
         </p>
 
-        <div className="mt-10 flex flex-wrap items-center gap-5 md:gap-8">
+        <div className="mt-10 md:mt-[min(2.5rem,3.5vh)] flex flex-wrap items-center gap-5 md:gap-8">
           <a
             className="inline-flex items-center gap-4 border border-[#c7a46a] px-6 py-4 text-[11px] uppercase tracking-[0.14em] text-white transition hover:bg-[#c7a46a]/10"
             href={`https://wa.me/5547997712020?text=${encodeURIComponent("Olá! Vim pelo site da Corddiali e gostaria de conversar sobre um projeto.")}`}
