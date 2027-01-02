@@ -25,13 +25,17 @@ export default function ScrollTour() {
       return;
     }
     let frame = 0;
+    let current = -1;
     const update = () => {
       frame = 0;
       const el = ref.current;
       if (!el) return;
       const box = el.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, -box.top / (box.height - window.innerHeight)));
-      setPos(p * scenes.length);
+      const target = p * scenes.length;
+      current = current < 0 || Math.abs(target - current) < 0.001 ? target : current + (target - current) * 0.1;
+      if (current !== target) frame = requestAnimationFrame(update);
+      setPos(current);
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
@@ -73,9 +77,9 @@ export default function ScrollTour() {
     <section ref={ref} style={{ height: `${scenes.length * 80}vh` }} className="relative bg-[#080808]">
       <div className="sticky top-0 h-screen overflow-hidden" style={{ height: "100svh" }}>
         {scenes.map((s, i) => {
-          const local = Math.min(1.25, Math.max(0, pos - i));
-          const opacity = i === 0 ? 1 : Math.min(1, Math.max(0, (pos - i + 0.25) / 0.25));
-          const zoom = `scale(${1 + local * 0.18})`;
+          const local = Math.min(1.45, Math.max(0, pos - i + 0.45));
+          const opacity = i === 0 ? 1 : Math.min(1, Math.max(0, (pos - i + 0.45) / 0.45));
+          const zoom = `scale(${1 + local * 0.12})`;
           return (
             <div key={s.src} className="absolute inset-0 overflow-hidden bg-[#080808]" style={{ opacity }}>
               {s.tall && <img src={s.src} alt="" aria-hidden className="absolute inset-0 hidden h-full w-full object-cover blur-2xl opacity-40 md:block" />}
@@ -95,11 +99,15 @@ export default function ScrollTour() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-transparent to-black/80" />
         <div className="container-x absolute inset-x-0 top-28">{title}</div>
         <div className="container-x absolute inset-x-0 bottom-24">
-          <div className="font-serif text-4xl text-[#c7a46a]">{scenes[active].room}</div>
-          <div className="mt-2 text-xs uppercase tracking-[.14em] text-white/70">{scenes[active].work}</div>
+          <div key={active} className="motion-safe:animate-[corddialiUp_.6s_ease-out]">
+            <div className="font-serif text-4xl md:text-5xl text-[#c7a46a]">{scenes[active].room}</div>
+            <div className="mt-2 text-xs uppercase tracking-[.22em] text-white/70">{scenes[active].work}</div>
+          </div>
           <div className="mt-5 flex gap-2">
             {scenes.map((s, i) => (
-              <span key={s.src} className={`h-px flex-1 ${i <= active ? "bg-[#c7a46a]" : "bg-white/25"}`} />
+              <span key={s.src} className="h-px flex-1 bg-white/25">
+                <span className="block h-full origin-left bg-[#c7a46a]" style={{ transform: `scaleX(${Math.min(1, Math.max(0, pos - i))})` }} />
+              </span>
             ))}
           </div>
         </div>
