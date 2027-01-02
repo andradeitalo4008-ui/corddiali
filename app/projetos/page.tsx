@@ -43,7 +43,7 @@ export default function Projetos() {
                     <h2 className="text-2xl">{p.title}</h2>
 
                     <div className="text-[10px] uppercase tracking-[.14em] text-white/45 mt-2">
-                      {p.category} • {p.location}
+                      {p.category}{p.location ? ` • ${p.location}` : ""}
                     </div>
                   </div>
                 </div>

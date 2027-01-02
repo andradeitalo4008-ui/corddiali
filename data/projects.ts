@@ -2,7 +2,7 @@ export type Project = {
   slug: string;
   title: string;
   category: string;
-  location: string;
+  location?: string;
   area?: string;
   image: string;
   gallery?: string[];
@@ -117,27 +117,6 @@ gallery: [
 },
 
   {
-    slug: "porto-santo",
-    title: "Porto Santo Residence",
-    category: "Edifício Vertical",
-    location: "Porto Belo / SC",
-    area: "4.940 m²",
-    image: "/images/projetos/porto-santo/porto-santo-01.webp",
-    gallery: [
-      "/images/projetos/porto-santo/porto-santo-02.webp",
-      "/images/projetos/porto-santo/porto-santo-03.webp",
-    ],
-    description:
-      "Gestão completa do empreendimento junto à construtora. São 4.940 m² de obra distribuídos em 16 pavimentos, com lazer no rooftop, apartamentos de 120 m² e penthouse de 240 m².",
-    highlights: [
-      "4.940 m² de obra",
-      "16 pavimentos",
-      "Lazer no rooftop",
-      "Apartamentos de 120 m²",
-      "Penthouse de 240 m²",
-    ],
-},
-{
   slug: "casacor-floripa",
   title: "CasaCor Floripa",
   category: "Interiores & Execução",
@@ -162,4 +141,45 @@ gallery: [
     "Detalhamento e precisão",
   ],
 },
+  {
+    slug: "casa-rm-porto-belo",
+    title: "Casa RM — Porto Belo",
+    category: "Reforma & Retrofit",
+    location: "Porto Belo / SC",
+    image: "/images/projetos/retrofit-fachada/retrofit-fachada-01.jpg",
+    gallery: [
+      "/images/projetos/retrofit-fachada/retrofit-fachada-02.jpg",
+      "/images/projetos/retrofit-fachada/retrofit-fachada-03.jpg",
+    ],
+    description:
+      "Projeto de reforma com retrofit de fachada, combinando brise em madeira imbuia, pedra natural moledo, detalhes metálicos pretos e vegetação tropical. Projeto arquitetônico do Studio Caupê.",
+    highlights: [
+      "Brise em madeira imbuia",
+      "Pedra natural moledo",
+      "Detalhes metálicos pretos",
+      "Vegetação tropical",
+    ],
+  },
+  {
+    slug: "ana-e-alexandro-all-wert",
+    title: "Ana e Alexandro — All Wert",
+    category: "Residencial de Alto Padrão",
+    location: "Porto Belo / SC",
+    image: "/images/projetos/residencia-contemporanea/residencia-contemporanea-01.jpg",
+    gallery: [
+      "/images/projetos/residencia-contemporanea/residencia-contemporanea-02.jpg",
+      "/images/projetos/residencia-contemporanea/residencia-contemporanea-03.jpg",
+      "/images/projetos/residencia-contemporanea/residencia-contemporanea-04.jpg",
+      "/images/projetos/residencia-contemporanea/residencia-contemporanea-05.jpg",
+      "/images/projetos/residencia-contemporanea/residencia-contemporanea-06.jpg",
+    ],
+    description:
+      "Residência contemporânea de dois pavimentos com grandes panos de vidro, revestimento em pedra, sacada e área externa com espelho d'água. Projeto de Matheus Xavier Arquitetura e Interiores.",
+    highlights: [
+      "Grandes panos de vidro",
+      "Revestimento em pedra",
+      "Sacada com guarda-corpo de vidro",
+      "Área externa integrada",
+    ],
+  },
 ];
