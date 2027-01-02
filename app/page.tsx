@@ -196,7 +196,7 @@ export default function Home() {
         </div>
       </section>
 
-    <section className="relative min-h-[100vh] grid place-items-center overflow-hidden">
+    <section className="relative z-[1] -my-[72px] min-h-[100vh] grid place-items-center overflow-hidden">
   {/* a foto se dissolve no fundo, em cima e embaixo, sem corte seco entre as seções */}
   <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_28%,black_72%,transparent)] [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_28%,black_72%,transparent)]">
     <img loading="lazy" decoding="async"
