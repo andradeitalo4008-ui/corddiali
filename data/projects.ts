@@ -117,27 +117,6 @@ gallery: [
 },
 
   {
-    slug: "porto-santo",
-    title: "Porto Santo Residence",
-    category: "Edifício Vertical",
-    location: "Porto Belo / SC",
-    area: "4.940 m²",
-    image: "/images/projetos/porto-santo/porto-santo-01.webp",
-    gallery: [
-      "/images/projetos/porto-santo/porto-santo-02.webp",
-      "/images/projetos/porto-santo/porto-santo-03.webp",
-    ],
-    description:
-      "Gestão completa do empreendimento junto à construtora. São 4.940 m² de obra distribuídos em 16 pavimentos, com lazer no rooftop, apartamentos de 120 m² e penthouse de 240 m².",
-    highlights: [
-      "4.940 m² de obra",
-      "16 pavimentos",
-      "Lazer no rooftop",
-      "Apartamentos de 120 m²",
-      "Penthouse de 240 m²",
-    ],
-},
-{
   slug: "casacor-floripa",
   title: "CasaCor Floripa",
   category: "Interiores & Execução",
@@ -163,8 +142,8 @@ gallery: [
   ],
 },
   {
-    slug: "retrofit-fachada",
-    title: "Retrofit de Fachada",
+    slug: "retrofit-rosele-e-moises",
+    title: "Retrofit de Fachada — Rosele e Moisés",
     category: "Reforma & Retrofit",
     image: "/images/projetos/retrofit-fachada/retrofit-fachada-01.jpg",
     gallery: [
@@ -181,8 +160,8 @@ gallery: [
     ],
   },
   {
-    slug: "residencia-contemporanea",
-    title: "Residência Contemporânea",
+    slug: "residencia-ana-e-alexandro",
+    title: "Residência Ana e Alexandro",
     category: "Residencial de Alto Padrão",
     image: "/images/projetos/residencia-contemporanea/residencia-contemporanea-01.jpg",
     gallery: [
